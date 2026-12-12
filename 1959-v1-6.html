@@ -160,7 +160,7 @@ td,th{border-bottom-color:#c9c5bb}td:nth-child(2){font-family:Georgia,"Times New
   <script src="issue-layout.js" defer></script>
 <style>
 #collection-toggle{display:none}
-@media screen and (max-width:760px){
+@media screen{
   .issue-page:has(.table-section:not([hidden])) .issue-banner{margin-bottom:0}
   .issue-page:has(.table-section:not([hidden])) #collection-toggle{
     display:block;width:100%;text-align:left;color:var(--ink);background:transparent;
@@ -170,6 +170,8 @@ td,th{border-bottom-color:#c9c5bb}td:nth-child(2){font-family:Georgia,"Times New
   #collection-toggle[aria-expanded="true"]::before{content:"▾"}
   .issue-page:has(.table-section:not([hidden])) #collection-toggle[aria-expanded="false"] + #collection-info{display:none}
   .issue-page .table-section{margin-top:10px}
+}
+@media screen and (max-width:760px){
   .table-section .toolbar{gap:6px;padding:6px 0}
   .table-section :is(input,select){font-size:16px}
   .table-section .table-wrapper{max-height:70dvh}
