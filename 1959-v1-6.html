@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="canonical" href="https://m49n.com/1959-v1-5.html"><meta name="description" content="The current m49n 1959 Topps Setbuild checklist, acquisition tracker, cost analysis, and set history."><title>1959 Topps · Setbuild v1.5</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="canonical" href="https://m49n.com/1959-v1-6.html"><meta name="description" content="The current m49n 1959 Topps Setbuild checklist, acquisition tracker, cost analysis, and set history."><title>1959 Topps · Setbuild v1.6</title><style>
 :root{--ink:#21382f;--muted:#626d65;--paper:#f5f4ee;--line:#dce0d6;--green:#20543c;--gold:#c89944}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -788,7 +788,7 @@ td,th{border-bottom-color:#c9c5bb}td:nth-child(2){font-family:Georgia,"Times New
         const query = state.query.trim().toLowerCase();
         return cardsData.filter(card =>
           (state.filter === "all" || card.purchased === (state.filter === "owned")) &&
-          (!query || card.displayCells.some(cell => String(cell.value).toLowerCase().includes(query)))
+          (!query || card.team.toLowerCase().includes(query) || card.displayCells.some(cell => String(cell.value).toLowerCase().includes(query)))
         ).sort((a,b) => {
           const field = currentSort === "team" ? "team" : currentSort === "player" ? "player" : "number";
           const order = a[field].trim().localeCompare(b[field].trim(), undefined, {numeric:true,sensitivity:"base"});
@@ -980,6 +980,9 @@ td,th{border-bottom-color:#c9c5bb}td:nth-child(2){font-family:Georgia,"Times New
           costIndex = findColumnIndex(header, ["paid"]);
 
           const excludedHeaders = new Set([
+            "team",
+            "team name",
+            "club",
             "low price",
             "high price",
             "low price high price",
@@ -998,7 +1001,7 @@ td,th{border-bottom-color:#c9c5bb}td:nth-child(2){font-family:Georgia,"Times New
           const displayColumnIndices = header.reduce((acc, col, idx) => {
             const normalized = normalizeHeader(col);
             const hasData = dataRows.some((row) => String(row[idx] || "").trim() !== "");
-            if (!excludedHeaders.has(normalized) && hasData) {
+            if (!excludedHeaders.has(normalized) && !/\bestimates?\b|\bestimated\b|^est\.?($|\s)/i.test(normalized) && hasData) {
               acc.push(idx);
               const th = document.createElement("th");
               th.textContent = col.trim();
@@ -1018,7 +1021,7 @@ td,th{border-bottom-color:#c9c5bb}td:nth-child(2){font-family:Georgia,"Times New
 
           numberIndex = findColumnIndex(header, ["number", "no", "card"]);
           playerIndex = findColumnIndex(header, ["player", "name"]);
-          teamIndex = findColumnIndex(header, ["team", "club"]);
+          teamIndex = findColumnIndex(header, ["team", "team name", "club"]);
 
           // if we somehow don't find it but we know your file is:
           // Number, Player, Team, Purchased, Paid
