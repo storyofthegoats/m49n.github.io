@@ -1,0 +1,47 @@
+:root {
+  --stock: #f3efe3;
+  --text: #092f32;
+  --ruby: #a73631;
+}
+.editorial h1 i { color: var(--ruby); }
+.story-title { font-size: clamp(1.26rem, 1.8vw, 1.75rem); }
+.story:last-child { border-bottom: 0; }
+.cover-art { background: var(--text); }
+.library {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  gap: 1rem;
+  font: bold .95rem/1.5 Arial, sans-serif;
+}
+.library a, .guide a { text-underline-offset: .2em; }
+summary { cursor: pointer; }
+details a { display: block; padding: .5rem 0; }
+.inside .issue { max-width: 1120px; margin: auto; padding: 20px 5%; }
+.inside .logo { font-size: clamp(3rem, 7vw, 5rem); }
+.inside .library { border-top: 2px solid; margin-top: 2rem; }
+.essay h1 { max-width: 16ch; font-size: clamp(2.9rem, 7vw, 6rem); }
+blockquote { color: var(--ruby); margin: 1.3em 0; font: italic 1.65em/1.15 Georgia, serif; }
+.guide { max-width: 40rem; margin: 3rem auto; font: 1.18rem/1.5 Georgia, serif; }
+.guide h1, .guide h2 { margin: 0; font: normal clamp(2.6rem, 7vw, 5rem)/1 Georgia, serif; letter-spacing: -.06em; }
+.guide small { display: block; margin: 1rem 0 .4rem; }
+.guide h3, .guide footer, .guide label { font: bold 1rem/1.5 Arial, sans-serif; }
+.guide h3 { margin: 1.7rem 0 .5rem; }
+.chapters { display: flex; border-block: 2px solid; margin: 1.5rem 0; }
+.chapters a { flex: 1; text-align: center; text-decoration: none; font: bold 1.25rem/3 Arial, sans-serif; }
+.chapters a:hover { background: #dedaca; }
+.chapters [aria-current="step"], .map { background: var(--text); color: var(--stock); }
+.map { display: inline-block; padding: .85rem 1rem; font: bold 1rem Arial, sans-serif; text-decoration: none; }
+.guide label { display: flex; align-items: center; padding: .85rem 0; border-block-start: 1px solid #a8a799; cursor: pointer; font-weight: normal; }
+.guide input { flex: none; width: 22px; height: 22px; margin: 0 .85rem 0 0; accent-color: var(--ruby); }
+@media (max-width: 850px) {
+  .cover-art { grid-row: 1; min-height: min(68vw, 380px); }
+  .cover-art img { object-position: center 39%; }
+  .editorial { gap: 1.3rem; }
+  .editorial h1 { font-size: 15vw; }
+  .standfirst { margin-top: 1rem; font-size: 1.05rem; }
+  .library { display: grid; gap: .8rem; }
+  .inside .issue { padding: 14px 4%; }
+}
