@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago Autograph Archive</title>
+<link rel="stylesheet" href="museum.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to exhibits</a>
+<header><div class="wrap mast">
+<a href="#gallery" id="brand">
+<svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+<g stroke="#b03930" stroke-width="1.65" transform="rotate(32 24 24)">
+<path id="stitch" d="M9 8Q23 24 9 40M9 12l5 -3m-2 7 5 -2m-4 6 6 -1m-6 5h6m-6 4 6 1m-7 3 5 2m-8 2 5 3"/>
+<use href="#stitch" transform="translate(48 0) scale(-1 1)"/></g></svg>
+<span>Chicago Autograph Archive</span></a>
+<nav aria-label="Archive views"></nav>
+</div></header>
+<div id="hero" hidden>
+<div class="wrap stage">
+<div class="art" aria-hidden="true"></div>
+<div class="intro">
+<div class="label"><span class="stars" aria-hidden="true">✶ ✶ ✶ ✶</span> Year gallery</div>
+<h1>The <i>2016</i> Cubs</h1>
+<p>Ten innings in Cleveland. A 108-year wait ended.<br>The championship season, told through autographs.</p>
+<button id="feature">The final out <span> · </span> Bryant &amp; Rizzo <b>→</b></button>
+</div></div></div>
+<main class="wrap" id="content" tabindex="-1">
+<div class="heading"><h1 id="title">Opening the archive…</h1><div class="tools"><select id="year" aria-label="Release year"></select><button id="curator">Curator</button></div></div>
+<div id="context"></div>
+<div id="bar">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" aria-label="Search catalog" placeholder="Search player, product or card number"></label>
+<div id="chips"></div>
+<button id="filterToggle" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h6m4 0h10M2 17h11m4 0h5"/><circle cx="10" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg>Filters</button>
+</div>
+<div id="filters" hidden></div>
+<div id="output"></div>
+</main>
+<footer class="wrap"><span>Chicago Autograph Archive &nbsp; / &nbsp; m49n</span><a href="https://www.mlb.com/news/chicago-cubs-win-2016-world-series-c207938228" target="_blank" rel="noopener">2016 Game 7 recap ↗</a></footer>
+<dialog aria-labelledby="detailTitle"><button id="close" aria-label="Close details">×</button><div id="detail"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="museum.js"></script>
+</body></html>
