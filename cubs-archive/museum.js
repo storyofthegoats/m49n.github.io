@@ -84,6 +84,7 @@ function route(){
   mode=Object.hasOwn(headings,view)?view:'gallery';
   player=mode==='players'&&people.has(id)?id:null;
   product=mode==='products'&&products.has(id)?id:null;
+  $('#lightbox').close();
   $('dialog').close();
   $('#hero').hidden=mode!=='gallery'||annual.year!==2016;
   $('nav').querySelectorAll('a').forEach(a=>{
@@ -104,6 +105,7 @@ function reset(){
   const subsets=unique(issues.filter(q=>(!product||q.productId===product)&&(!player||cubs(q).includes(player))).map(q=>q.subset)).sort();
   $('#filters').innerHTML=(!product?options('productId','Product',releases):'')+
     options('subset','Subset',subsets.map(s=>[s,s]))+
+    options('status','Evidence',values('status').map(([x])=>[x,labels[x]]))+
     options('autograph','Signature',values('autograph'))+
     options('photography','Photography',['action','portrait','mixed','other','unknown'].map(x=>[x,x]))+
     options('signer','Cubs signer',unique(issues.flatMap(cubs)).map(id=>[id,people.get(id).name]).sort((a,b)=>a[1].localeCompare(b[1])))+
@@ -114,7 +116,7 @@ function context(){
   const confirmed=issues.filter(verified),mine=issues.filter(qualifies);
   if(mode==='collection')return `<div class="metrics">${metric(mine.length+' / '+confirmed.length,'Verified issues owned')}${metric(unique(mine.flatMap(cubs)).length+' / '+unique(confirmed.flatMap(cubs)).length,'Cubs signers collected')}${metric(issues.filter(wanted).length,'Wanted')}</div>
   <p class="note">${storage?'Saved only in this browser.':'Storage unavailable. Selections last until reload.'} One owned copy and one want per issue. Only verified issues with a matching verified variation or an unspecified treatment count toward completion. This pilot has no backup or sync.</p>`;
-  if(mode==='curator')return `<h2>${annual.year} · ${esc(annual.status.replace('-',' '))}</h2><div class="metrics">${metric(allProducts.filter(p=>p.review==='reviewed').length+' / '+allProducts.length,'Products reviewed')}${metric(confirmed.length,'Verified issues')}${metric(unique(confirmed.flatMap(cubs)).length,'Verified signers')}${metric(issues.filter(q=>q.status==='checklist-listed').length,'Awaiting specimens')}${metric(issues.filter(q=>q.status==='disputed').length,'Disputed issues')}${metric(annual.variations.length,'Variations')}${metric(images.filter(x=>x.rightsStatus==='approved'&&issues.some(q=>q.id===x.issueId)).length,'Cleared images')}</div>
+  if(mode==='curator')return `<h2>${annual.year} · ${esc(annual.status.replace('-',' '))}</h2><div class="metrics">${metric(allProducts.filter(p=>p.review==='reviewed').length+' / '+allProducts.length,'Products reviewed')}${metric(confirmed.length,'Verified issues')}${metric(unique(confirmed.flatMap(cubs)).length,'Verified signers')}${metric(issues.filter(q=>q.status==='checklist-listed').length,'Awaiting specimens')}${metric(issues.filter(q=>q.status==='disputed').length,'Disputed issues')}${metric(annual.variations.length,'Variations')}${metric(issues.filter(q=>referencesFor(q).length).length,'Photo-matched issues')}${metric(images.filter(x=>x.rightsStatus==='approved'&&issues.some(q=>q.id===x.issueId)).length,'Cleared images')}</div>
   <p class="note">Product coverage is provisional. Specimen links are reference only. A verified variation does not establish other versions.</p>
   <div class="tools"><button class="outline" data-set="disputed">Review disputes</button><button class="outline" data-set="checklist-listed">Find missing specimens</button></div><h2>Product review</h2>`;
   if(player||product){
@@ -128,9 +130,9 @@ function render(){
   $('#context').innerHTML=context();
   const dir=directory();
   $('#filterToggle').hidden=dir;
-  const choices=mode==='curator'?['all','reviewed','pending','unresolved','excluded']:dir?[]:mode==='collection'?['all','owned','wanted']:['all','physical-verified','checklist-listed','disputed'];
+  const choices=mode==='curator'?['all','reviewed','pending','unresolved','excluded']:dir?[]:mode==='collection'?['all','owned','wanted']:['all','photos','mine'];
   $('#chips').hidden=!choices.length;
-  $('#chips').innerHTML=choices.map(x=>`<button data-chip="${x}" class="${chip===x?'active':''}" aria-pressed="${chip===x}">${labels[x]||({all:'All',owned:'Owned',wanted:'Wanted'})[x]}</button>`).join('');
+  $('#chips').innerHTML=choices.map(x=>`<button data-chip="${x}" class="${chip===x?'active':''}" aria-pressed="${chip===x}">${labels[x]||({all:'All',photos:'Photo evidence',mine:'My photos',owned:'Owned',wanted:'Wanted'})[x]}</button>`).join('');
   results();
 }
 function results(){
@@ -150,29 +152,29 @@ function results(){
   }else{
     rows=issues.filter(q=>(!player||cubs(q).includes(player))&&(!product||product===q.productId)
       &&(mode!=='collection'||owned(q)||wanted(q))
-      &&(chip==='all'||(chip==='owned'?owned(q):chip==='wanted'?wanted(q):q.status===chip))
+      &&(chip==='all'||(chip==='owned'?owned(q):chip==='wanted'?wanted(q):['mine','photos'].includes(chip)?photoMatch(q,chip):q.status===chip))
       &&Object.entries(filters).every(([k,v])=>!v||(k==='signer'?cubs(q).includes(v):q[k]===v))
       &&match([q.id,q.cardNumber,q.subset,productName(products.get(q.productId)),...q.signers.flatMap(s=>[people.get(s.playerId).name,...people.get(s.playerId).aliases]),...variantList(q).map(v=>v.name)].join(' ')));
-    const priority=q=>q.id==='i-000481'?0:verified(q)?1:q.status==='disputed'?3:2;
-    rows.sort((a,b)=>priority(a)-priority(b)||names(a)[0].localeCompare(names(b)[0])||a.cardNumber?.localeCompare(b.cardNumber,undefined,{numeric:true}));
+    const surname=q=>people.get(cubs(q)[0]).name.replace(/ Jr[.]?$/,'').split(' ').pop();
+    rows.sort((a,b)=>surname(a).localeCompare(surname(b))||names(a)[0].localeCompare(names(b)[0])||a.cardNumber?.localeCompare(b.cardNumber,undefined,{numeric:true}));
   }
   const total=rows.length,size=dir?24:20,last=Math.max(1,Math.ceil(total/size));
   page=Math.min(last,page);
   const part=rows.slice((page-1)*size,page*size);
-  const summary=`<div class="summary between"><span role="status">${total} ${dir?mode==='players'?'players':'products':total===1?'issue':'issues'}${dir?'':' · '+rows.filter(verified).length+' verified'}</span>${active||chip!=='all'||$('#query').value?'<button data-reset>Reset</button>':!dir?'<span>Verified first</span>':''}</div>`;
+  const summary=`<div class="summary between"><span role="status">${total} ${dir?mode==='players'?'players':'products':total===1?'issue':'issues'}${dir?'':' · '+rows.filter(verified).length+' verified'}</span>${active||chip!=='all'||$('#query').value?'<button data-reset>Reset</button>':!dir?'<span>Signer A–Z</span>':''}</div>`;
   const list=dir?`<div class="grid">${part.map(({x,list,count,name})=>`<button class="tile" data-to="${mode==='players'?'players':'products'}/${x.id}"><span class="between"><span class="num">${esc(x.id)}</span>${curator?badge(x.review):'→'}</span><strong>${esc(name)}</strong><span class="muted">${list.length} issues · ${count} verified${mode==='players'?'':' · '+unique(list.map(q=>q.subset)).length+' subsets'}</span>${curator?`<span class="sub">${esc(x.notes)}</span>`:''}</button>`).join('')}</div>`:
     `<div class="columns"><span>Signer</span><span>Product &amp; subset</span><span>Card no.</span><span>Evidence</span></div>${part.map(record).join('')}`;
   const pager=last>1?`<div class="pager"><button data-page="-1" ${page===1?'disabled':''}>← Previous</button>${page} / ${last}<button data-page="1" ${page===last?'disabled':''}>Next →</button></div>`:'';
   const emptyCollection=mode==='collection'&&!issues.some(q=>owned(q)||wanted(q));
-  $('#output').innerHTML=summary+(total?list+pager:`<div class="empty"><p>${emptyCollection?'Bookmark a card to start your want list, or open a record to mark it owned.':active&&filters.photography?'No matching photography. Most records still await image review.':'No matching records.'}</p>${emptyCollection||product&&!issues.some(q=>q.productId===product)?'<button class="outline" data-to="gallery">Browse gallery</button>':'<button class="outline" data-reset>Reset search</button>'}</div>`);
+  $('#output').innerHTML=summary+(total?list+pager:`<div class="empty"><p>${emptyCollection?'Bookmark a card to start your want list, or open a record to mark it owned.':active&&filters.photography?'No matching photography. Most records still await image review.':chip==='mine'?'Open a card and choose Add my photos to start a private gallery.':'No matching records.'}</p>${emptyCollection||product&&!issues.some(q=>q.productId===product)?'<button class="outline" data-to="gallery">Browse gallery</button>':'<button class="outline" data-reset>Reset search</button>'}</div>`);
 }
 function record(q){
   const peopleNames=names(q),v=defaultVariant(q);
   const initials=peopleNames[0].split(' ').slice(0,2).map(x=>x[0]).join('');
   const title=peopleNames.length>2?peopleNames[0]+' + '+(peopleNames.length-1):peopleNames.join(' & ');
   const selection=holdings.filter(h=>h.issueId===q.id).map(h=>(h.status==='owned'?'Owned':'Wanted')+(treatment(h)?' · '+treatment(h).name:'')).join(' / ');
-  return `<div class="row"><button class="record" data-issue="${q.id}"><span class="player"><span class="initials" aria-hidden="true">${esc(initials)}</span><span class="name">${esc(title)}${selection?`<span class="sub">${esc(selection)}</span>`:''}</span></span><span class="product">${esc(products.get(q.productId).name)}<span class="sub">${esc(q.subset)}</span></span><span class="code">${esc(displayCode(q,v))}</span><span>${badge(q.status)}</span></button>
-    ${q.physicalSourceIds.length?`<a class="direct" href="${esc(sources.get(q.physicalSourceIds[0]).url)}" target="_blank" rel="noopener noreferrer" aria-label="View specimen for ${esc(title)} ${esc(displayCode(q,v))}">Specimen →</a>`:''}
+  return `<div class="row"><button class="record" data-issue="${q.id}"><span class="player">${thumbnail(q,initials)}<span class="name">${esc(title)}${selection?`<span class="sub">${esc(selection)}</span>`:''}</span></span><span class="product">${esc(products.get(q.productId).name)}<span class="sub">${esc(q.subset)}</span></span><span class="code">${esc(displayCode(q,v))}</span><span>${badge(q.status)}</span></button>
+    ${q.physicalSourceIds.length?`<a class="direct" href="${esc(sources.get(q.physicalSourceIds[0]).url)}" target="_blank" rel="noopener noreferrer" aria-label="View specimen for ${esc(title)} ${esc(displayCode(q,v))}">${referencesFor(q).length?'Photo':'Specimen'} →</a>`:''}
     <button class="save"  data-save="${q.id}" aria-pressed="${wanted(q)}" aria-label="Want ${esc(title)} ${esc(q.cardNumber)}" title="Toggle want list">${mark}</button></div>`;
 }
 function references(ids){
@@ -197,11 +199,13 @@ function show(q,featured=false){
     <p>${badge(q.status)} &nbsp; Issue ${esc(q.cardNumber||'Unnumbered')}</p>
     <p class="note">${esc(q.notes)}</p>
     <label>Variation<select id="variation">${opt('','Issue only · variation unspecified')+vs.map(v=>opt(v.id,v.name+' — '+labels[v.status])).join('')}</select></label>
-    <div id="treatment"></div>
+    <div id="treatment"></div><div id="photoPanel"></div>
     <p class="note">${esc(q.certification)} · Signature ${esc(q.autograph)} · Photography ${esc(q.photography)} · Redemption ${esc(q.redemption)}</p>
     <div id="actions"></div><div id="evidence"></div>`;
   const select=$('#variation');
-  select.value=selection&&!featured?selection.variationId||'':defaultVariant(q)?.id||'';
+  const privateRow=forIssue(q).find(x=>x.view==='front')||forIssue(q)[0];
+  select.value=privateRow&&!featured&&chip!=='photos'?privateRow.variationId||'':
+    selection&&!featured&&chip!=='photos'?selection.variationId||'':defaultVariant(q)?.id||'';
   function update(){
     const v=variants.get(select.value),code=displayCode(q,v);
     const photos=images.filter(x=>x.issueId===q.id&&x.variationId===(v?.id||null)&&x.rightsStatus==='approved');
@@ -209,10 +213,11 @@ function show(q,featured=false){
     const parallel=v?.name.replace(code,'').replace(/Numbered issue|Parallel|One of one/,'').trim();
     const query=[annual.year,p.name,...searchNames,code,'auto',parallel].filter(Boolean).join(' ');
     $('#treatment').innerHTML=`<p class="note">${v?badge(v.status)+' &nbsp; '+esc(v.notes):'Issue-level evidence only. Other versions may exist.'}</p>
-      ${photos.length?photos.map(x=>`<figure><a href="${esc(x.detailPath||x.thumbnailPath)}"><img src="${esc(x.thumbnailPath)}" width="${x.width}" height="${x.height}" loading="lazy" alt="${esc(names(q).join(', ')+' '+code+' '+x.view)}"></a><figcaption>${esc(x.credit)}</figcaption></figure>`).join(''):'<span class="muted">No cleared photo for this selection.</span>'}
+      ${photos.length?photos.map(x=>`<figure><a href="${esc(x.detailPath||x.thumbnailPath)}"><img src="${esc(x.thumbnailPath)}" width="${x.width}" height="${x.height}" loading="lazy" alt="${esc(names(q).join(', ')+' '+code+' '+x.view)}"></a><figcaption>${esc(x.credit)}</figcaption></figure>`).join(''):''}
       <p class="note"><a href="https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(query)}" target="_blank" rel="noopener noreferrer">Search eBay for ${esc(code)} →</a></p>`;
+    mountPhotos(q,v);
     const refs=v?v.sourceIds:q.sourceIds;
-    const proofs=refs.filter(id=>sources.get(id).kind==='physical-specimen');
+    const proofs=refs.filter(id=>sources.get(id).kind==='physical-specimen'&&!referencesFor(q).some(x=>x.sourceId===id));
     $('#evidence').innerHTML=proofs.map((id,i)=>{
       const s=sources.get(id);
       return `<p class="note"><a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">Specimen ${i+1} · ${esc(s.locator.split(' • ')[0])} →</a></p>`;
@@ -254,7 +259,12 @@ $('#content').onclick=e=>{
   if(!b)return;
   const d=b.dataset;
   if(d.to)location.hash=d.to;
-  if(d.set){history.pushState(null,'','#gallery');route();chip=d.set;render();$('#title').scrollIntoView()}
+  if(d.set){
+    history.pushState(null,'','#gallery');route();
+    const status=$('[data-filter="status"]');
+    status.value=filters.status=d.set;
+    $('#filterToggle').click();results();$('#title').scrollIntoView();
+  }
   if(d.reset!==undefined)reset();
   if(d.chip){chip=d.chip;page=1;render();$('#chips .active').focus({preventScroll:true})}
   if(d.page){page+=Number(d.page);results();$('#bar').scrollIntoView();$('#output button')?.focus({preventScroll:true})}
@@ -265,4 +275,137 @@ $('#content').onclick=e=>{
     $('#output [data-save="'+d.save+'"]')?.focus({preventScroll:true});
   }
 };
+// Personal images never modify catalog evidence. Only thumbnails are loaded into lists.
+const localPhotos=new Map();
+let photoDB=null;
+const photoKey=(q,v,view)=>[q.id,v?.id||'issue',view].join('/');
+const forIssue=q=>[...localPhotos.values()].filter(x=>x.issueId===q.id);
+const referencesFor=q=>images.filter(i=>i.issueId===q.id&&i.rightsStatus==='reference-only');
+const photoMatch=(q,value)=>value==='mine'?forIssue(q).length:referencesFor(q).length;
+async function startPhotos(){
+  try{
+    const db=await new Promise((resolve,reject)=>{
+      const request=indexedDB.open('m49n-cubs-personal-photos',1);
+      request.onupgradeneeded=()=>{
+        for(const store of ['thumb','detail'])request.result.createObjectStore(store);
+      };
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=request.onblocked=()=>reject();
+    });
+    const rows=await photoRead(db,'thumb',null);
+    for(const row of rows)localPhotos.set(row.key,row);
+    photoDB=db;
+    db.onversionchange=()=>{db.close();photoDB=null};
+    if(annual)results();
+  }catch{photoDB=null}
+}
+function photoRead(db,store,key){
+  return new Promise((resolve,reject)=>{
+    const table=db.transaction(store).objectStore(store);
+    const request=key?table.get(key):table.getAll();
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function storeImage(key,row,detail){
+  if(photoDB)await new Promise((resolve,reject)=>{
+    const tx=photoDB.transaction(['thumb','detail'],'readwrite');
+    tx.oncomplete=resolve;
+    tx.onabort=()=>reject(tx.error);
+    for(const [name,data] of [['thumb',row],['detail',detail]]){
+      const table=tx.objectStore(name);
+      if(row)table.put(data,key);else table.delete(key);
+    }
+  });
+  if(row)localPhotos.set(key,photoDB?row:{...row,detail});else localPhotos.delete(key);
+}
+async function photoSizes(file){
+  if(!file||file.size>30000000||!/^image\/(jpeg|webp|png|heic|heif)$/i.test(file.type))throw Error('Choose a supported image under 30 MB.');
+  const img=new Image(),url=URL.createObjectURL(file);
+  try{
+    img.src=url;
+    await img.decode();
+    const scale=size=>{
+      const canvas=document.createElement('canvas');
+      const ratio=Math.min(1,size/img.naturalWidth,2*size/img.naturalHeight);
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+      const ctx=canvas.getContext('2d');
+      ctx.imageSmoothingQuality='high';
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      let data=canvas.toDataURL('image/webp',.89);
+      if(!data.startsWith('data:image/webp;'))data=canvas.toDataURL('image/jpeg',.9);
+      return data;
+    };
+    return [scale(400),scale(1280)];
+  }finally{URL.revokeObjectURL(url)}
+}
+function thumbnail(q,initials){
+  const photos=forIssue(q);
+  const row=photos.find(x=>x.view==='front')||photos[0];
+  const pub=images.find(x=>x.issueId===q.id&&x.rightsStatus==='approved'&&x.view==='front');
+  const src=row?.thumb||pub?.thumbnailPath;
+  return src?`<img class="mini" loading="lazy" src="${esc(src)}" alt="${row?'Private '+row.view:'Front'}">`:`<span class="initials" aria-hidden="true">${esc(initials)}</span>`;
+}
+function mountPhotos(q,v){
+  const host=$('#photoPanel');
+  const exact=referencesFor(q).filter(x=>x.variationId===(v?.id||null));
+  const links=unique(exact.map(x=>x.sourceId)).map(id=>{
+    const views=exact.filter(x=>x.sourceId===id).map(x=>x.view);
+    return `<a target="_blank" rel="noopener noreferrer" href="${esc(sources.get(id).url)}">View ${views.join(' and ')} at source →</a>`;
+  });
+  const mine=forIssue(q).filter(x=>x.variationId===(v?.id||null));
+  host.innerHTML=`${links.length?'<p class="photoLink">'+links.join(' · ')+'</p>':''}
+    <details class="myPhotos" ${mine.length?'open':''}><summary>${mine.length?'My photos':'Add my photos'} · ${esc(v?.name||'issue only')}</summary>
+    <p class="note">${photoDB?'Saved in this browser only. Keep your originals.':'Temporary preview only. Storage unavailable until this browser permits it.'} Photos stay private and do not change verification. Check the number, team, signature and serial against this selection.</p>
+    <div class="split">${['front','back'].map(view=>{
+      const row=localPhotos.get(photoKey(q,v,view));
+      return `<div>${row?`<button class="enlarge" data-zoom="${view}" aria-label="Enlarge ${view}"><img src="${row.thumb}" alt="My ${view}"></button>
+      <button class="link" data-remove="${view}">Remove ${view}</button>`:
+      `<label class="outline upload">Add ${view}<input type="file" aria-label="Add ${view}" data-view="${view}" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>`}</div>`;
+    }).join('')}</div>
+    <p role="status" class="note" id="photoStatus"></p></details>`;
+  const box=host.querySelector('details'),status=host.querySelector('[role=status]');
+  const refresh=()=>{
+    results();
+    if(!box.isConnected)return;
+    mountPhotos(q,v);
+    host.querySelector('details').open=true;
+  };
+  box.onchange=async e=>{
+    const file=e.target.files?.[0],view=e.target.dataset.view;
+    if(!file)return;
+    e.target.disabled=true;
+    status.textContent='Preparing photo…';
+    try{
+      const [thumb,detail]=await photoSizes(file),key=photoKey(q,v,view);
+      await storeImage(key,{key,issueId:q.id,variationId:v?.id||null,view,thumb},detail);
+      refresh();
+    }catch{
+      e.target.value='';e.target.disabled=false;
+      status.textContent='Photo could not be saved. Try a smaller JPEG or PNG and check browser storage.';
+    }
+  };
+  box.onclick=async e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    const view=b.dataset.remove||b.dataset.zoom,key=photoKey(q,v,view);
+    try{
+      if(b.dataset.remove){
+        if(!confirm('Remove this private '+view+' photo from this browser?'))return;
+        await storeImage(key,null,null);refresh();
+      }else{
+        const full=localPhotos.get(key).detail||await photoRead(photoDB,'detail',key);
+        if(!full)throw Error();
+        $('#lightbox img').src=full;
+        $('#lightbox img').alt=names(q).join(', ')+' · '+displayCode(q,v)+' · '+view;
+        $('#lightbox').showModal();
+      }
+    }catch{status.textContent='Could not access this photo. Reopen the archive and try again.'}
+  };
+}
+$('#lightbox button').onclick=()=>$('#lightbox').close();
+$('#lightbox').onclose=()=>$('#lightbox img').removeAttribute('src');
+startPhotos();
+
 init().catch(fail);

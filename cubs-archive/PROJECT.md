@@ -1,5 +1,5 @@
 # Chicago Autograph Archive — PROJECT.md
-Status: Session C museum preview | 2026-12-20 | schema 1.0.0
+Status: Session D photo review in progress | 2026-12-20 | schema 1.0.0
 
 ## Mission
 An illustrated, source-backed museum of manufacturer-certified Chicago Cubs baseball card autographs, hosted on m49n.com. Make the universe of collectible cards discoverable without endless marketplace searches.
@@ -39,3 +39,5 @@ F — Expansion: 2017–2026 in annual batches, then backwards; variations, Bowm
 2026-12-20: [Session B research pilot](RESEARCH-2016.md). 2016 in progress. 2017–2026 deferred. Museum work awaits review.
 
 2026-12-20: [Session C museum preview](MUSEUM.md). Four views and curator dashboard on the draft branch. Native Safari acceptance and design review pending.
+
+2026-12-20: [Session D photo review](PHOTOGRAPHY.md) and combined signer list. Public photo permissions outstanding.

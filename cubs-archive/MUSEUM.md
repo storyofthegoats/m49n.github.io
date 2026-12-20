@@ -5,9 +5,9 @@ Draft for review. The public homepage and navigation are unchanged. Serve this d
 ## How to review
 
 - Open the Year Gallery. The red marquee is an original architectural illustration. Letter tiles identify signers while photography awaits clearance. The final-out exhibit opens the verified 663-C /49, even though 663-B is the family identifier. Read the [Game 7 recap](https://www.mlb.com/news/chicago-cubs-win-2016-world-series-c207938228) for historical context.
-- Search players, numbers, subsets or variations. The verified filter applies at issue level. Inspect the variation selector for individual evidence status. The photography filter returns no action or portrait results until actual imagery is classified.
+- Search players, numbers, subsets or variations. The verified filter applies at issue level. Inspect the variation selector for individual evidence status. The photography filter now distinguishes nine action and two portrait entries.
 - Open Players and find Derrek Lee. Five checklist entries should appear. Find Triple Threads under Products and browse all 45 rows. Mixed-team cards list every signer, with only Cubs signers counted.
-- Mark the final-out variation owned. My Collection should count two of three verified players and one of ten verified issues. Change the owned version to the unverified /99. Both counts should return to zero in a clean browser. A bookmark toggles a want. Remove a selection by choosing its version and using the checked button.
+- Mark the final-out variation owned. My Collection should count two of nine verified players and one of 21 verified issues. Change the owned version to the unverified /99. Both counts should return to zero in a clean browser. A bookmark toggles a want. Remove a selection by choosing its version and using the checked button.
 - Open Curator. Review all 70 candidate entries including exclusions, inspect the 24 disputes and follow cited evidence. No specimen links confer display rights.
 
 ## Collection boundaries
@@ -20,4 +20,8 @@ The Node validator and independent Draft 2020-12 validation passed for the annua
 
 Native iPhone Safari remains untested. Before release, repeat the checks on Safari, including opening the software keyboard, rotating the device, scrolling long source lists, closing the dialog, and reopening collection selections. The standalone preview and a hosted version have separate storage. No data migration is implied.
 
-The initial HTML includes the ten verified issue labels with external specimen links so a script-blocked view still opens to useful content. Refresh this static selection when the pilot changes. The standalone gallery export also includes all remaining candidate records in its static view. Neither view reproduces third-party photos.
+The initial HTML includes the 21 verified issue labels with external specimen links so a script-blocked view still opens to useful content. Refresh this static selection when the pilot changes. The standalone gallery export combines all records by surname in its static view. Neither view reproduces third-party photos.
+
+## Session D · 2026-12-20
+
+[Current photo register and verification counts](PHOTOGRAPHY.md). Chromium checks at the four listed widths passed on HTTP and the standalone file, including private front and back attachment, zoom, variation separation, reload and removal using a solid-color test fixture. No personal image was used in testing. Photo evidence opens reference links. My photos shows private attachments. The combined list sorts by Cubs surname with status under Filters.
