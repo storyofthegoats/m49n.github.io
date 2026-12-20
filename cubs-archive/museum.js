@@ -72,9 +72,13 @@ async function init(){
   }
   $('nav').innerHTML=Object.entries(views).map(([id,name])=>`<a href="#${id}">${name}</a>`).join('');
   await loadYear();
+  $('#staticGallery').remove();
+  $('#content').hidden=false;
   window.addEventListener('hashchange',route);
 }
-function fail(){ $('#title').textContent='Catalog unavailable';$('#output').innerHTML='<p>Check your connection and reload to open the archive.</p>' }
+function fail(){
+  if($('#staticGallery')){$('#hero').hidden=true;return}
+   $('#title').textContent='Catalog unavailable';$('#output').innerHTML='<p>Check your connection and reload to open the archive.</p>' }
 function route(){
   const [view,id]=location.hash.slice(1).split('/');
   mode=Object.hasOwn(headings,view)?view:'gallery';
@@ -168,12 +172,13 @@ function record(q){
   const title=peopleNames.length>2?peopleNames[0]+' + '+(peopleNames.length-1):peopleNames.join(' & ');
   const selection=holdings.filter(h=>h.issueId===q.id).map(h=>(h.status==='owned'?'Owned':'Wanted')+(treatment(h)?' · '+treatment(h).name:'')).join(' / ');
   return `<div class="row"><button class="record" data-issue="${q.id}"><span class="player"><span class="initials" aria-hidden="true">${esc(initials)}</span><span class="name">${esc(title)}${selection?`<span class="sub">${esc(selection)}</span>`:''}</span></span><span class="product">${esc(products.get(q.productId).name)}<span class="sub">${esc(q.subset)}</span></span><span class="code">${esc(displayCode(q,v))}</span><span>${badge(q.status)}</span></button>
-    <button class="save" data-save="${q.id}" aria-pressed="${wanted(q)}" aria-label="Want ${esc(title)} ${esc(q.cardNumber)}" title="Toggle want list">${mark}</button></div>`;
+    ${q.physicalSourceIds.length?`<a class="direct" href="${esc(sources.get(q.physicalSourceIds[0]).url)}" target="_blank" rel="noopener noreferrer" aria-label="View specimen for ${esc(title)} ${esc(displayCode(q,v))}">Specimen →</a>`:''}
+    <button class="save"  data-save="${q.id}" aria-pressed="${wanted(q)}" aria-label="Want ${esc(title)} ${esc(q.cardNumber)}" title="Toggle want list">${mark}</button></div>`;
 }
 function references(ids){
   return `<details><summary>Research sources (${ids.length})</summary>${ids.map(id=>{
     const s=sources.get(id);
-    return `<p>${s.kind==='physical-specimen'?'<b>Specimen · </b>':''}<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a><span class="sub">${esc(s.locator)} · ${s.accessedOn}</span></p>`;
+    return `<p>${s.kind==='physical-specimen'?'<b>Specimen · </b>':''}<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} →</a><span class="sub">${esc(s.locator)} · ${s.accessedOn}</span></p>`;
   }).join('')}</details>`;
 }
 const exhibits={
@@ -205,12 +210,12 @@ function show(q,featured=false){
     const query=[annual.year,p.name,...searchNames,code,'auto',parallel].filter(Boolean).join(' ');
     $('#treatment').innerHTML=`<p class="note">${v?badge(v.status)+' &nbsp; '+esc(v.notes):'Issue-level evidence only. Other versions may exist.'}</p>
       ${photos.length?photos.map(x=>`<figure><a href="${esc(x.detailPath||x.thumbnailPath)}"><img src="${esc(x.thumbnailPath)}" width="${x.width}" height="${x.height}" loading="lazy" alt="${esc(names(q).join(', ')+' '+code+' '+x.view)}"></a><figcaption>${esc(x.credit)}</figcaption></figure>`).join(''):'<span class="muted">No cleared photo for this selection.</span>'}
-      <p class="note"><a href="https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(query)}" target="_blank" rel="noopener noreferrer">Search eBay for ${esc(code)} ↗</a></p>`;
+      <p class="note"><a href="https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(query)}" target="_blank" rel="noopener noreferrer">Search eBay for ${esc(code)} →</a></p>`;
     const refs=v?v.sourceIds:q.sourceIds;
     const proofs=refs.filter(id=>sources.get(id).kind==='physical-specimen');
     $('#evidence').innerHTML=proofs.map((id,i)=>{
       const s=sources.get(id);
-      return `<p class="note"><a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">Specimen ${i+1} · ${esc(s.locator.split(' • ')[0])} ↗</a></p>`;
+      return `<p class="note"><a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">Specimen ${i+1} · ${esc(s.locator.split(' • ')[0])} →</a></p>`;
     }).join('')+references(refs);
     const buttons=['owned','wanted'].map(status=>{
       const h=holdings.find(x=>x.issueId===q.id&&x.status===status);
