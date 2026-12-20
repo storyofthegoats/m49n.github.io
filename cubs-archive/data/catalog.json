@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "catalog",
+  "years": [
+    {
+      "year": 2016,
+      "path": "data/years/2016.json",
+      "status": "in-progress"
+    },
+    {
+      "year": 2017,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2018,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2019,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2020,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2021,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2022,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2023,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2024,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2025,
+      "path": null,
+      "status": "deferred"
+    },
+    {
+      "year": 2026,
+      "path": null,
+      "status": "deferred"
+    }
+  ]
+}

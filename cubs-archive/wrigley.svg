@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 350">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#8fa8ab"/></pattern>
+<pattern id="mesh" width="24" height="29" patternUnits="userSpaceOnUse"><path d="M0 0l24 29M24 0L0 29M0 0h24v29H0z" stroke="#89a2a7" fill="none"/></pattern>
+<pattern id="brick" width="22" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h22M0 6h22M5 0v6m11 0v6" stroke="#517182" fill="none"/></pattern>
+<pattern id="bays" width="78" height="190" patternUnits="userSpaceOnUse">
+<rect width="78" height="190" fill="url(#brick)"/><path fill="#0e2438" stroke="#98afac" stroke-width="2" d="M9 180V28Q39 -2 69 28V180Z"/>
+<path fill="url(#mesh)" d="M13 88h52v46H13z"/><path stroke="#87a4ac" stroke-width="2" d="M11 40h56M11 46h56M39 42v43M10 84h58m-58 53h58M0 9v164"/>
+</pattern>
+<pattern id="lights" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.3" fill="#ead8af"/></pattern>
+<g id="tower"><path d="M5 120L16 28l27 1 9 100M10 60l39 31H9l35 -31H12l30 -27M9 92l40 31M50 94l-43 29" stroke="#879e9e" fill="none" stroke-width="2"/><rect width="60" height="30" fill="url(#lights)" stroke="#d9cfaf"/></g>
+<g id="flag"><path d="M0 0v-56" stroke="#ddd4b9" stroke-width="2"/><path d="M1 -55q14 -6 24 -2t22 -2l-2 22q-10 6 -21 2t-23 2" fill="#edddbb"/><text x="12" y="-39" fill="#192f43" font-family="Georgia,serif" font-weight="bold" font-size="21">W</text></g>
+<path id="sign" d="M-202 0Q0 -50 202 0l-9 36 -10 3 -12 55Q0 139 -171 94l-12 -55 -10 -3Z"/>
+<path id="line" d="M-176 27Q0 -12 176 27"/>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".26" stop-color="white"/><stop offset=".89" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="edge"><path d="M0 0h800v350H0z" fill="url(#fade)"/></mask>
+</defs>
+<g mask="url(#edge)">
+<circle cx="443" cy="302" r="280" fill="url(#dots)" opacity=".45"/>
+<g fill="none" stroke="#577789" stroke-width="1"><path d="M176 180h170M190 174h96m-83 -5h48M514 119h182m-162 -5h127m-68 -5h43M90 219h144m-119 -5h64"/></g>
+<use xlink:href="#tower" transform="translate(200 104) rotate(-8)"/><use xlink:href="#tower" transform="translate(586 37) rotate(9)"/>
+<use xlink:href="#flag" transform="translate(398 114) scale(1.38)"/><use xlink:href="#flag" transform="translate(307 136) scale(.8)"/><use xlink:href="#flag" transform="translate(514 114) scale(.8)"/>
+<path d="M-20 318L335 115L523 88 860 222V440H-20" fill="#10273c"/>
+<g transform="matrix(1 -.55 0 1 -31 324)">
+<rect width="370" height="30" fill="url(#mesh)"/><rect y="44" width="370" height="220" fill="url(#bays)" transform="translate(0 44)" style="y:0"/>
+<path d="M0 0h370M0 30h370M0 39h370" stroke="#b9bba8" stroke-width="3"/>
+</g>
+<g transform="matrix(1 .4 0 1 523 88)">
+<rect width="360" height="30" fill="url(#mesh)"/><rect width="360" height="260" fill="url(#bays)" y="0" transform="translate(0 42)"/>
+<path d="M0 0h360M0 30h360M0 39h360" stroke="#b9bba8" stroke-width="3"/>
+</g>
+<g transform="translate(433 151) rotate(-7)">
+<rect x="-105" y="-51" width="205" height="215" fill="url(#mesh)"/>
+<rect x="-156" y="93" width="312" height="180" fill="#10273c"/>
+<rect x="-156" y="93" width="312" height="180" fill="url(#bays)" transform="translate(0 110)" style="y:0"/>
+<use xlink:href="#sign" fill="#672d2b" transform="translate(-7 12)" stroke="#e0c38d" stroke-width="2"/>
+<use xlink:href="#sign" fill="#b33730" stroke="#ebd19d" stroke-width="4"/>
+<use xlink:href="#sign" transform="translate(0 3) scale(.965 .93)" fill="none" stroke="#ffdda1" stroke-linecap="round" stroke-width="3" stroke-dasharray=".1 7"/>
+<path d="M-174 37Q0 1 174 37M-169 42Q0 6 169 42" stroke="#ffd79c" fill="none"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#ffedc4" font-weight="900">
+<text font-size="36" letter-spacing="3" stroke="#ffedc4" stroke-width="1"><textPath xlink:href="#line" startOffset="50%">WRIGLEY FIELD</textPath></text>
+<text y="42" font-size="13" letter-spacing="4">HOME OF</text>
+<text y="68" font-size="26" letter-spacing="3.5">CHICAGO CUBS</text>
+<rect x="-142" y="75" width="284" height="26" fill="#152638" stroke="#f0cd92" stroke-width="2"/>
+<text y="93" font-size="14" letter-spacing="2.6">2016 WORLD CHAMPIONS</text>
+</g></g></g></svg>

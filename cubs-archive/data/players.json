@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "players",
+  "records": [
+    {
+      "id": "p-000001",
+      "name": "Albert Almora",
+      "aliases": [
+        "Albert Almora Jr."
+      ],
+      "mlbId": null
+    },
+    {
+      "id": "p-000002",
+      "name": "Carl Edwards Jr.",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000003",
+      "name": "Kyle Schwarber",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000004",
+      "name": "Kris Bryant",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000005",
+      "name": "Addison Russell",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000006",
+      "name": "Jorge Soler",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000007",
+      "name": "Anthony Rizzo",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000008",
+      "name": "Jason Heyward",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000009",
+      "name": "Ryne Sandberg",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000010",
+      "name": "Willson Contreras",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000011",
+      "name": "Billy Herman",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000012",
+      "name": "Phil Cavarretta",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000013",
+      "name": "Ron Santo",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000014",
+      "name": "Andre Dawson",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000015",
+      "name": "Jake Arrieta",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000016",
+      "name": "Mark Prior",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000017",
+      "name": "Mark Grace",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000018",
+      "name": "Ernie Banks",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000019",
+      "name": "Gabby Hartnett",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000020",
+      "name": "Kiki Cuyler",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000021",
+      "name": "Dennis Eckersley",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000022",
+      "name": "Javier Baez",
+      "aliases": [
+        "Javier Báez"
+      ],
+      "mlbId": null
+    },
+    {
+      "id": "p-000023",
+      "name": "Greg Maddux",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000024",
+      "name": "Rafael Palmeiro",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000025",
+      "name": "Jason Hammel",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000026",
+      "name": "Curt Simmons",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000027",
+      "name": "George Altman",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000028",
+      "name": "Cal Koonce",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000029",
+      "name": "Miguel Sano",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000030",
+      "name": "Jon Lester",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000031",
+      "name": "Bruce Sutter",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000032",
+      "name": "Fergie Jenkins",
+      "aliases": [
+        "Ferguson Jenkins"
+      ],
+      "mlbId": null
+    },
+    {
+      "id": "p-000033",
+      "name": "Goose Gossage",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000034",
+      "name": "Starlin Castro",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000035",
+      "name": "Billy Williams",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000036",
+      "name": "Derrek Lee",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000037",
+      "name": "Ken Griffey Jr.",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000038",
+      "name": "Al Kaline",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000039",
+      "name": "Hank Aaron",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000040",
+      "name": "Rickey Henderson",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000041",
+      "name": "Duke Snider",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000042",
+      "name": "Vladimir Guerrero",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000043",
+      "name": "Carl Yastrzemski",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000044",
+      "name": "Ichiro",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000045",
+      "name": "Mike Trout",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000046",
+      "name": "Alex Gordon",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000047",
+      "name": "Manny Machado",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000048",
+      "name": "Jose Altuve",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000049",
+      "name": "Dallas Keuchel",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000050",
+      "name": "Buster Posey",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000051",
+      "name": "Ryan Braun",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000052",
+      "name": "Bryce Harper",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000053",
+      "name": "Jacob deGrom",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000054",
+      "name": "Dontrelle Willis",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000055",
+      "name": "Carlos Correa",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000056",
+      "name": "Francisco Lindor",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000057",
+      "name": "Joc Pederson",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000058",
+      "name": "Dexter Fowler",
+      "aliases": [],
+      "mlbId": null
+    },
+    {
+      "id": "p-000059",
+      "name": "David Ross",
+      "aliases": [],
+      "mlbId": null
+    }
+  ]
+}
