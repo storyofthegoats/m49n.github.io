@@ -154,8 +154,15 @@
           "minLength": 1
         },
         "url": {
-          "type": "string",
-          "pattern": "^https?://[^\\s]+$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https?://[^\\s]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "kind": {
           "enum": [
