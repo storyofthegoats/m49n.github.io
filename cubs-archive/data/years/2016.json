@@ -19,16 +19,19 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "unknown",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000033",
         "s-000034",
-        "s-000004"
+        "s-000004",
+        "s-000122"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000122"
+      ],
+      "notes": "RA-ALA • Beckett 9.5 with auto 10, purple border, Almora swinging in blue and a signed Topps certification panel. The matching horizontal back reads RA-ALA and 008/250 with Cubs team credit and autograph authentication."
     },
     {
       "id": "i-000002",
@@ -461,15 +464,18 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "on-card",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000037",
-        "s-000038"
+        "s-000038",
+        "s-000120"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000120"
+      ],
+      "notes": "FA-KB • PSA 40904134 identifies the Finest Orange Refractor. Bryant in batting stance, blue ink and 11/25 at upper left."
     },
     {
       "id": "i-000019",
@@ -747,14 +753,17 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "on-card",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
-        "s-000043"
+        "s-000043",
+        "s-000126"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000126"
+      ],
+      "notes": "FSA-JSO • Five Star front shows Soler following through in Cubs pinstripes. Blue ink crosses the jersey above the name and Topps certification line."
     },
     {
       "id": "i-000031",
@@ -839,14 +848,17 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "on-card",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
-        "s-000043"
+        "s-000043",
+        "s-000127"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000127"
+      ],
+      "notes": "FSA-WC • Five Star front shows Contreras at bat in Cubs pinstripes with a blue signature. The product gallery also shows a graded example. The Beckett holder reverse shows FSA-WC, Chicago Cubs, Topps signature authentication and an autograph grade of 10. The stock front and slab are separate references."
     },
     {
       "id": "i-000035",
@@ -1138,15 +1150,18 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "unknown",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000044",
-        "s-000006"
+        "s-000006",
+        "s-000123"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000123"
+      ],
+      "notes": "SA-AD • Blue Strata frame. Dawson batting in pinstripes beside blue ink. The lower left stamp reads 58/99."
     },
     {
       "id": "i-000048",
@@ -1162,15 +1177,18 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "unknown",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000044",
-        "s-000006"
+        "s-000006",
+        "s-000124"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000124"
+      ],
+      "notes": "SA-AR • Rizzo in a Cubs batting helmet beside a large blue signature on a translucent Strata panel. Topps certification at top. No serial limit inferred."
     },
     {
       "id": "i-000049",
@@ -1210,15 +1228,18 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "unknown",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000044",
-        "s-000006"
+        "s-000006",
+        "s-000125"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000125"
+      ],
+      "notes": "SA-JS • Orange Strata stock front shows Soler batting, blue signature and 016/125. The gallery also includes another copy. Only the depicted treatment is confirmed."
     },
     {
       "id": "i-000051",
@@ -1914,14 +1935,17 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "unknown",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
-        "s-000048"
+        "s-000048",
+        "s-000119"
       ],
-      "physicalSourceIds": [],
-      "notes": "Subset ceiling only. Exact limit unconfirmed."
+      "physicalSourceIds": [
+        "s-000119"
+      ],
+      "notes": "PP-MP • Prime Performers front shows Prior pitching in Cubs pinstripes, Topps certification, blue signature and 145/249 at lower left."
     },
     {
       "id": "i-000081",
@@ -2821,14 +2845,17 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "on-card",
-      "photography": "unknown",
-      "status": "checklist-listed",
-      "redemption": "announced",
+      "photography": "portrait",
+      "status": "physical-verified",
+      "redemption": "fulfilled",
       "sourceIds": [
-        "s-000054"
+        "s-000054",
+        "s-000128"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000128"
+      ],
+      "notes": "AS-KB • Archives Snapshots portrait in a magnetic holder with Bryant holding a bat. Blue signature above the Topps certification line. The matching reverse in the magnetic holder shows AS-KB, Cubs logo, Topps authentication and handwritten 13/15. The original checklist flags a redemption. This specimen confirms at least one fulfillment."
     },
     {
       "id": "i-000119",
@@ -8154,16 +8181,19 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "unknown",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "action",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000075",
         "s-000076",
-        "s-000008"
+        "s-000008",
+        "s-000121"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000121"
+      ],
+      "notes": "UAJR-CE • Edwards pitching beside a gold signature panel and dark jersey swatch. The gold treatment matches the product record. Serial digits unclear, so the /99 version remains unverified."
     },
     {
       "id": "i-000329",
@@ -8488,15 +8518,18 @@
       ],
       "certification": "manufacturer-certified",
       "autograph": "on-card",
-      "photography": "unknown",
-      "status": "checklist-listed",
+      "photography": "portrait",
+      "status": "physical-verified",
       "redemption": "unknown",
       "sourceIds": [
         "s-000086",
-        "s-000087"
+        "s-000087",
+        "s-000129"
       ],
-      "physicalSourceIds": [],
-      "notes": null
+      "physicalSourceIds": [
+        "s-000129"
+      ],
+      "notes": "FFA-KS • PSA 26800230 shows the 1990 design with a silver signature and Fan Favorites stamp. PSA abbreviates the number to KS. FFA-KS is the published checklist identifier. Printed reverse still needs review."
     },
     {
       "id": "i-000343",
@@ -11793,13 +11826,14 @@
         }
       ],
       "certification": "manufacturer-certified",
-      "autograph": "unknown",
+      "autograph": "on-card",
       "photography": "unknown",
       "status": "checklist-listed",
       "redemption": "unknown",
       "sourceIds": [
         "s-000085",
-        "s-000012"
+        "s-000012",
+        "s-000131"
       ],
       "physicalSourceIds": [],
       "notes": null
@@ -11817,13 +11851,14 @@
         }
       ],
       "certification": "manufacturer-certified",
-      "autograph": "unknown",
+      "autograph": "on-card",
       "photography": "unknown",
       "status": "checklist-listed",
       "redemption": "unknown",
       "sourceIds": [
         "s-000085",
-        "s-000012"
+        "s-000012",
+        "s-000130"
       ],
       "physicalSourceIds": [],
       "notes": null
@@ -16956,10 +16991,11 @@
       "status": "checklist-listed",
       "sourceIds": [
         "s-000085",
-        "s-000012"
+        "s-000012",
+        "s-000131"
       ],
       "physicalSourceIds": [],
-      "notes": null
+      "notes": "Manufacturer preview only. Actual signature may differ."
     },
     {
       "id": "v-000351",
@@ -17054,10 +17090,11 @@
       "status": "checklist-listed",
       "sourceIds": [
         "s-000085",
-        "s-000012"
+        "s-000012",
+        "s-000130"
       ],
       "physicalSourceIds": [],
-      "notes": null
+      "notes": "Manufacturer preview only. Actual signature may differ."
     },
     {
       "id": "v-000358",
@@ -17533,6 +17570,125 @@
         "s-000113"
       ],
       "notes": null
+    },
+    {
+      "id": "v-000390",
+      "issueId": "i-000080",
+      "name": "Prime Performers /249",
+      "numberingStatus": "numbered",
+      "serialLimit": 249,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000048",
+        "s-000119"
+      ],
+      "physicalSourceIds": [
+        "s-000119"
+      ],
+      "notes": "PP-MP • Prime Performers front shows Prior pitching in Cubs pinstripes, Topps certification, blue signature and 145/249 at lower left."
+    },
+    {
+      "id": "v-000391",
+      "issueId": "i-000018",
+      "name": "Orange Refractor /25",
+      "numberingStatus": "numbered",
+      "serialLimit": 25,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000037",
+        "s-000038",
+        "s-000120"
+      ],
+      "physicalSourceIds": [
+        "s-000120"
+      ],
+      "notes": "FA-KB • PSA 40904134 identifies the Finest Orange Refractor. Bryant in batting stance, blue ink and 11/25 at upper left."
+    },
+    {
+      "id": "v-000392",
+      "issueId": "i-000328",
+      "name": "Gold",
+      "numberingStatus": "unknown",
+      "serialLimit": null,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000075",
+        "s-000076",
+        "s-000008",
+        "s-000121"
+      ],
+      "physicalSourceIds": [
+        "s-000121"
+      ],
+      "notes": "UAJR-CE • Edwards pitching beside a gold signature panel and dark jersey swatch. The gold treatment matches the product record. Serial digits unclear, so the /99 version remains unverified."
+    },
+    {
+      "id": "v-000393",
+      "issueId": "i-000001",
+      "name": "Purple Refractor /250",
+      "numberingStatus": "numbered",
+      "serialLimit": 250,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000033",
+        "s-000034",
+        "s-000004",
+        "s-000122"
+      ],
+      "physicalSourceIds": [
+        "s-000122"
+      ],
+      "notes": "RA-ALA • Beckett 9.5 with auto 10, purple border, Almora swinging in blue and a signed Topps certification panel. The matching horizontal back reads RA-ALA and 008/250 with Cubs team credit and autograph authentication."
+    },
+    {
+      "id": "v-000394",
+      "issueId": "i-000047",
+      "name": "Blue /99",
+      "numberingStatus": "numbered",
+      "serialLimit": 99,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000044",
+        "s-000006",
+        "s-000123"
+      ],
+      "physicalSourceIds": [
+        "s-000123"
+      ],
+      "notes": "SA-AD • Blue Strata frame. Dawson batting in pinstripes beside blue ink. The lower left stamp reads 58/99."
+    },
+    {
+      "id": "v-000395",
+      "issueId": "i-000050",
+      "name": "Orange /125",
+      "numberingStatus": "numbered",
+      "serialLimit": 125,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000044",
+        "s-000006",
+        "s-000125"
+      ],
+      "physicalSourceIds": [
+        "s-000125"
+      ],
+      "notes": "SA-JS • Orange Strata stock front shows Soler batting, blue signature and 016/125. The gallery also includes another copy. Only the depicted treatment is confirmed."
+    },
+    {
+      "id": "v-000396",
+      "issueId": "i-000118",
+      "name": "Autographs /15",
+      "numberingStatus": "numbered",
+      "serialLimit": 15,
+      "status": "physical-verified",
+      "sourceIds": [
+        "s-000054",
+        "s-000128"
+      ],
+      "physicalSourceIds": [
+        "s-000128"
+      ],
+      "notes": "AS-KB • Archives Snapshots portrait in a magnetic holder with Bryant holding a bat. Blue signature above the Topps certification line. The matching reverse in the magnetic holder shows AS-KB, Cubs logo, Topps authentication and handwritten 13/15."
     }
   ]
 }

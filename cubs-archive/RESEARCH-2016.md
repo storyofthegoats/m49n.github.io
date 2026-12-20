@@ -1,4 +1,6 @@
 # Chicago Autograph Archive · 2016 research pilot
+ 
+> Historical baseline. For current verification counts see [Session D](PHOTOGRAPHY.md).
 
 **In progress · 20 December 2026** · [Research protocol](RESEARCH.md) · [Source register](data/sources.json) · [Product register](data/products.json) · [Annual file](data/years/2016.json)
 
